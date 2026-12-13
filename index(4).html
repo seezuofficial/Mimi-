@@ -1,0 +1,240 @@
+<!DOCTYPE html><html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Tulip's Home 🌷</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:system-ui,sans-serif;background:#ffe0f0;color:#7c2d6e;overflow:hidden;touch-action:none}canvas{display:block}
+#top{position:fixed;top:10px;left:0;right:0;text-align:center;font-weight:700;pointer-events:none;text-shadow:0 0 6px #fff}
+.modal{position:fixed;inset:0;background:#7c2d6e99;display:none;align-items:center;justify-content:center;z-index:50;padding:14px}.modal.on{display:flex}
+.card{background:#fff;border-radius:22px;padding:18px;width:100%;max-width:420px;max-height:88vh;overflow:auto;text-align:center;line-height:1.7;font-size:15px;touch-action:pan-y;animation:pp .35s}@keyframes pp{from{transform:scale(.6) rotate(-4deg);opacity:0}}
+.card.pp{background:repeating-linear-gradient(#fff8ee 0 31px,#ffe3ee 31px 32px);border:6px double #ffb6d5;font-family:'Dancing Script',cursive;font-size:21px;line-height:32px;color:#8a2c5f}.pp h3{font-size:26px;line-height:34px}.pp .sl{margin-top:10px;font-size:18px}
+.x{float:right;border:0;background:#ffe0f0;border-radius:50%;width:32px;height:32px;font-size:16px}
+.pin{letter-spacing:10px;font-size:26px;background:#fff0f6;border-radius:12px;padding:8px;margin:8px 0;min-height:48px}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.k,.btn{border:0;border-radius:14px;background:#ffd1e6;color:#7c2d6e;font-size:20px;padding:12px;font-weight:700}.btn{background:linear-gradient(135deg,#ff6eb4,#c084fc);color:#fff;font-size:16px;margin-top:8px;padding:10px 18px}
+input{width:100%;padding:10px;border:2px solid #ffc9e0;border-radius:12px;font-size:16px;margin-top:8px}.hint{font-size:13px;opacity:.8;margin-top:6px}
+.shake{animation:sh .4s}@keyframes sh{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+.alb{display:grid;grid-template-columns:1fr 1fr;gap:8px}.alb img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;border:4px solid #ffc9e0}.ph{font-size:40px}
+audio{width:100%;margin:6px 0}
+#js{position:fixed;left:18px;bottom:30px;width:140px;height:140px;border-radius:50%;background:#ffffff77;border:3px solid #ff6eb4;display:none;z-index:20}#kn{position:absolute;left:35px;top:35px;width:64px;height:64px;border-radius:50%;background:#ff6eb4cc;box-shadow:0 2px 8px #0004}
+#hud{position:fixed;top:52px;right:12px;display:none;flex-direction:column;gap:8px;z-index:20}#hud button,#tvb button{border:0;border-radius:22px;background:#ff6eb4;color:#fff;font-size:16px;padding:10px 14px;font-weight:700}
+#tvb{position:fixed;bottom:20px;left:0;right:0;display:none;justify-content:center;gap:10px;z-index:35}#tv{position:fixed;display:none;background:#000;z-index:30;border:3px solid #111}#tv *{width:100%;height:100%;object-fit:contain;border:0}
+#fd{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .6s;z-index:45}
+#ab{position:fixed;right:14px;bottom:140px;display:flex;flex-direction:column;gap:8px;align-items:flex-end;z-index:25}#ab button{font-size:15px;padding:10px 16px;border-radius:22px;background:#fff;color:#7c2d6e;border:2px solid #ff6eb4;font-weight:700}#bub{position:fixed;transform:translate(-50%,-100%);background:#fff;border:3px solid #ff6eb4;border-radius:18px;padding:8px 13px;max-width:72vw;font-size:15px;font-weight:700;line-height:1.4;z-index:22;pointer-events:none;display:none}#cho{position:fixed;bottom:190px;left:0;right:0;display:none;flex-wrap:wrap;justify-content:center;gap:10px;z-index:26;padding:0 12px}#cho button{font-size:16px;padding:12px 18px;border-radius:22px;border:2px solid #fff;background:#ff6eb4;color:#fff;font-weight:700}#intro{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#7c2d6e66;z-index:60;padding:16px}.ic{background:#fff;border-radius:24px;padding:22px;width:100%;max-width:360px;text-align:center}.ic h2{margin-bottom:6px}#rn{position:fixed;right:18px;bottom:40px;width:86px;height:86px;border-radius:50%;border:3px solid #fff;background:#ff6eb4cc;color:#fff;font-size:34px;display:none;z-index:25;box-shadow:0 2px 8px #0004}#chatToggle{display:none;position:fixed;right:14px;bottom:24px;z-index:42;border:0;border-radius:24px;padding:12px 16px;background:#7c2d6e;color:white;font-weight:700}#chatPanel{position:fixed;right:10px;bottom:76px;width:min(340px,calc(100vw - 20px));height:290px;background:#fff;border:3px solid #ff6eb4;border-radius:18px;z-index:43;display:none;flex-direction:column;padding:10px;box-shadow:0 5px 22px #7c2d6e44}#chatLog{flex:1;overflow:auto;font-size:13px;line-height:1.45;padding:5px}#chatPanel input{margin:5px 0}#chatPanel button{border:0;border-radius:12px;background:#ff6eb4;color:#fff;padding:9px;font-weight:700}#chatRow{display:flex;gap:6px}#chatRow input{flex:1;min-width:0}#chatHint{font-size:11px;color:#8a2c5f} </style></head><body>
+<div id="top">🌷 Tulip's Home 🌷<br><small id="tip">Apna naam batao 🌷</small></div>
+<div id="js"><div id="kn"></div></div><div id="fd"></div><div id="tv"></div>
+<div id="hud"><button onclick="mus()">🎵</button><button onclick="view()">🏠 View</button><button id="br" style="display:none" onclick="roof.visible=!roof.visible">🔍 Roof</button><button id="bs" style="display:none" onclick="stand()">🧍 Uth jao</button></div>
+<div id="tvb"><button onclick="tvN(-1)">⏮</button><button onclick="tvN(1)">⏭</button><button onclick="tvOff()">✕ TV band</button></div>
+<div id="ab"></div><button id="rn">🏃</button>
+<div id="bub"></div><div id="cho"></div>
+<button id="chatToggle" onclick="toggleChat()">💬 Sezzu se baat</button>
+<div id="chatPanel"><b>💙 Sezzu Billa</b><div id="chatLog">Aap mujhse kuch bhi keh sakti hain. Main yahin hoon. 🌷</div><div id="chatRow"><input id="chatInput" placeholder="Message likhiye…" onkeydown="if(event.key==='Enter')sendChat()"><button onclick="sendChat()">Send</button></div><div id="chatHint">Manual AI • Internet/API ki zaroorat nahi</div></div>
+<div id="intro"><div class="ic"><h2>🌷 Welcome 🌷</h2><p>Pehle apna naam batao</p><input id="nm" placeholder="Tumhara naam…" maxlength="14" onkeydown="if(event.key=='Enter')enter()"><button class="btn" onclick="enter()">Enter ✨</button></div></div>
+<audio id="bg" loop src="Sufr_-_Bargad__Lyrics__ft._Arpit_Bala,_toorjo_dey(128k).mp3"></audio>
+<div class="modal" id="m" onclick="if(event.target==this)cl()"><div class="card" id="c"></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/cannon.js/0.6.2/cannon.min.js"></script>
+<script>
+const D={"letter": "Kabhi kabhi zindagi hume bina kisi warning ke kuch aise log de deti hai…<br>jinse milna shayad ek coincidence lagta hai…<br>par dheere dheere samajh aata hai ki wo coincidence nahi…<br>kismat ka sabse khoobsurat plan hota hai<br>💛<br>Tum bhi meri life mein aise hi aayi thi…<br>ek normal si baat, ek simple si shuruaat…<br>par aaj wo hi sab kuch ban chuki ho 😌✨<br>Mujhe yaad nahi ki kaunsi exact baat par main tumse attach hua…<br>kaunsa moment tha jahan se sab change ho gaya…<br>bas itna pata hai ki dheere dheere<br>tum meri har soch ka hissa ban gayi<br>💕<br>Ab haal ye hai ki<br>tum bina kuch bole bhi samajh aa jaati ho…<br>aur main bina tumhare kuch feel hi nahi kar pata 🥺<br>Tum meri wo aadat nahi ho jo waqt ke saath chhoot jaaye…<br>tum meri wo zarurat ho jo saanson ki tarah ho gayi hai ❤️‍🔥<br>Kabhi kabhi main bas chup chaap sochta hun…<br>ki agar tum meri life mein nahi aati…<br>to shayad main kabhi itna genuinely smile karna seekh hi nahi pata 😌<br>Tum meri life ka wo part ho jo main kabhi lose nahi karna chahta…<br>kyunki<br>tumhare saath sab kuch simple bhi beautiful lagta hai<br>💛<br>Bas itna kehna hai…<br>chahe duniya badal jaye, waqt badal jaye…<br>tum meri life ka sabse special hissa hamesha rahogi<br>✨<br>Aur main hamesha yahi chahta rahunga…<br>ki tum khush raho…<br>aur agar mumkin ho… to meri wajah se thodi aur zyada khush raho 😌💫", "wish": "Happy Birthday meri baby… meri jaan… meri sab kuch 💛🎂<br>Aaj ka din sirf tumhara birthday nahi hai…<br>aaj wo din hai jab meri zindagi ko uska sabse beautiful reason mila 😌✨<br>Sach bolu… tum sirf meri life ka part nahi ho…<br>tum meri life ki sabse important feeling ho<br>💕<br>Tumhari hasi, tumhari baatein, tumhara gussa, tumhara ignore karna…<br>har ek cheez itni special hai ki main chaah kar bhi tumse door reh nahi sakta 😌<br>Jab tum mere saath hoti ho na…<br>to lagta hai sab kuch perfect hai…<br>aur jab tum thodi si door hoti ho…<br>to lagta hai kuch missing hai 🥺<br>Main har din ye realize karta hun ki<br>tum meri life ki wo cheez ho jise main kabhi lose nahi karna chahta<br>❤️‍🔥<br>Aaj ke din bas ek wish hai meri…<br>tum hamesha aise hi smile karti raho…<br>aise hi khush raho…<br>aur meri life mein aise hi raho 💛<br>Main promise karta hun…<br>jitna ho sake main hamesha tumhe khush rakhne ki koshish karunga…<br>kyunki tumhari smile mere liye sab kuch hai 😌✨<br>Aaj full enjoy karo… cake khao, hasso, masti karo…<br>aur ek baar mujhe yaad karke smile karna 💕<br>I love you… itna ki shayad kabhi words mein pura bata nahi paunga ❤️‍🔥<br>— Sirf tumhara… hamesha ke liye 😌🌙💛", "star": "Aaj raat jab tum aasman dekhna…<br>to ek sitara thoda zyada chamakta hua milega ✨<br>Wo sitara koi normal nahi hoga…<br>wo mera pyaar hoga tumhare liye<br>💛<br>Har chamak ke saath wo tumhe yaad dilayega<br>ki koi hai jo tumhe door rehkar bhi feel karta hai…<br>jo har raat tumhare liye dua karta hai 😌<br>Shayad main har waqt tumhare paas nahi hota…<br>par mera dil hamesha tumhare aas paas hi rehta hai 💫<br>Aur jab bhi tum us sitare ko dekhogi…<br>bas ek baar smile kar dena…<br>kyunki yaha koi hai jo tumhari ek smile ke liye<br>poori duniya se lad sakta hai ❤️‍🔥✨", "flower": "Kehte hain phool bahut khoobsurat hote hain…<br>par sach kahu to<br>tum un sab se zyada khoobsurat ho<br>🌸💛<br>Phool sirf kuch din ke liye khilte hain…<br>par tumhari smile har din meri life ko khila deti hai 😌✨<br>Tumhari simplicity, tumhari softness…<br>sab kuch itna perfect hai ki main chaah kar bhi ignore nahi kar sakta 💕<br>Agar mujhe kabhi choose karna pade<br>phool aur tumhare beech…<br>to main bina soche tumhe choose karunga…<br>kyunki<br>tum meri life ka sabse beautiful flower ho<br>🌷<br>Aur main chahta hun…<br>tum hamesha aise hi khilti raho…<br>meri life mein, mere saath 💛", "song": "Agar main gaana gaa pata na…<br>to aaj ke din sirf tumhare liye ek song likhta 🎶💛<br>Har line mein tum hoti…<br>har melody mein tumhari smile…<br>aur har beat mein mera dil ❤️<br>Ye song kuch aisa hota…<br>jisme sirf ek hi baat baar baar repeat hoti —<br>I love you… I love you… I love you<br>😌💕<br>Aur jab tum use sunte…<br>to shayad tumhe feel hota<br>ki koi hai jo tumhe har din thoda aur zyada pyaar karta hai ❤️‍🔥<br>To aaj ke liye…<br>ye dil hi mera music hai<br>aur tum uski sabse pyari dhun 💫🎶", "heart": "💕 Tum jahan bhi ho — duniya mein ek insaan hai jo genuinely chahta hai ki tum", "gift": "🎁 Gift hai tumhare liye — ek dil bhar ke muskurahat, ek zindagi bhar ki khushi,"},PIN='777777',PH=['cyqjq2ewehl4lj81pnni.jpg','qj6hgputa11q9dwrlqmr.jpg','Screenshot_20260329-205136.Moba Legends_ 5v5!.png','Screenshot_20260329-205109.Moba Legends_ 5v5!.png','niada89hebmodjawfstw.jpg','EDIT_20260330_033819.png','photos/photo7.jpg'],CAP=['Pehli Muskaan 🌷','Khubsurat Pal 🌅','Roshan Aankhein ✨','Birthday Vibes 🎂','Sitaron Wali Raat 💫','Pyaari Yaad 🌸','Meri Jaan 💖'];
+const $=i=>document.getElementById(i);let RUN=0,fc=0,lk='',bv=0,cutR=null,gateO=0,girl='Tulip',pin='',mode='out',yaw=0,pit=.3,mv={x:0,y:0},keys={},tvi=0,doorT=0,PL,BY;
+const TVC=['<iframe src="https://www.youtube.com/embed/vgnBqejDBE4?autoplay=1&playsinline=1&rel=0" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>','<iframe src="https://www.youtube.com/embed/Xg0wYkPTrSI?autoplay=1&playsinline=1&rel=0" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>'];
+/* ---------- UI ---------- */
+function op(h,k){$('c').className='card '+(k||'');$('c').innerHTML='<button class="x" onclick="cl()">✕</button>'+h;$('m').classList.add('on')}function cl(){$('m').classList.remove('on');document.querySelectorAll('#c audio').forEach(e=>e.remove())}
+function lock(){pin='';op(`<h3>🔐 Smart Lock</h3><div class="pin" id="pd"></div><div class="pad">${[1,2,3,4,5,6,7,8,9,'⌫',0,'✔'].map(n=>`<button class="k" onclick="key('${n}')">${n}</button>`).join('')}</div><button class="btn" onclick="voice()">🎙️ Voice se kholo</button><div id="vs" class="hint"></div><p class="hint">💡 Hint: Tum mujhe kya bolte the? 😏</p>`)}
+function key(n){if(n=='⌫')pin=pin.slice(0,-1);else if(n=='✔')return chk();else if(pin.length<6)pin+=n;$('pd').textContent='●'.repeat(pin.length);if(pin.length==6)chk()}
+function chk(){pin==PIN?ok():(pin='',$('pd').textContent='',$('c').classList.add('shake'),setTimeout(()=>$('c').classList.remove('shake'),400),$('vs').textContent='❌ Wrong password')}
+function voice(){const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){$('vs').textContent='Is browser mein voice nahi chalta, PIN use karo';return}const r=new R();r.lang='hi-IN';r.maxAlternatives=5;$('vs').textContent='🎙️ Sun raha hun… bolo';r.onresult=e=>{const a=[...e.results[0]].map(x=>x.transcript.toLowerCase()).join(' ');/s[eiy]+[zj]+u|sez|सी[ज़जझ]|सेज|सीजू|सीजु/.test(a)&&/b+[ae]*b+y|बेबी|बॉबी|बेब|बी+बी/.test(a)?ok():$('vs').textContent='❌ Galat: "'+a.split(' ').slice(0,4).join(' ')+'"'};r.onerror=()=>$('vs').textContent='Mic allow karo ya PIN dalo';r.start()}
+function ok(){cl();doorT=-1.7;gateO=1;gateM.visible=false;PW.removeBody(gateBody);const i=IT.indexOf(gateM);if(i>=0)IT.splice(i,1);say('Gate khul gaya! Andar aao 🌷🎉')}
+function enter(){girl=$('nm').value.trim()||'Tulip';$('intro').style.display='none';$('chatToggle').style.display='block';$('fd').style.opacity=1;setTimeout(()=>{PL=mkChar(0xff6eb4,0x6b3a2a,girl,1,0,25);PL.g.rotation.y=Math.PI;BY=mkChar(0x6ec6ff,0x222233,'Sezzu Billa',0,0,3);BY.mode='wait';mode='in';yaw=0;pit=.3;$('fd').style.opacity=0;$('js').style.display='block';$('hud').style.display='flex';$('tip').textContent='🎮 '+girl+' ko chalake gate tak le jao 🚪';story()},700)}
+function mus(){const b=$('bg');b.paused?b.play():b.pause()}
+function txt(t,s){op(`<h3>${t}</h3><p>${s}</p><div class="sl">💌 sirf tumhare liye 💛</div>`,'pp')}
+function alb(n){op(`<h3>📖 Memory Album</h3><div class="alb">${PH.map((p,i)=>`<div><img src="${p}" onerror="this.outerHTML='<div class=ph>🖼️</div>'"><small>${CAP[i]}</small></div>`).join('')}</div>`)}
+function vn(){op(`<h3>🎙️ Meri awaaz… sirf tumhare liye</h3><audio controls src="Bridtan.mp3"></audio>`)}
+function wi(){txt('🌟 Birthday Wishes','🌺 Khushi – Tumhari zindagi mein itni khushi ho ki muskurana bhool bhi jao toh chehre pe muskurahat hi rahe.<br>💫 Sapne – Tumhare saare sapne sach hon.<br>🌙 Sukoon – Raat ko neend achhi aaye, subah uthke dil khush ho.<br>🎊 Jashn – Tum roz special ho!')}
+function tvOn(){mode='tv';$('js').style.display='none';$('tvb').style.display='flex';$('tv').innerHTML=TVC[tvi]}
+function tvN(d){tvi=(tvi+d+2)%2;$('tv').innerHTML=TVC[tvi]}
+function tvOff(){mode='in';$('tv').innerHTML='';$('tv').style.display='none';$('tvb').style.display='none';$('js').style.display='block'}
+function view(){if(mode=='in'){mode='view';pit=.5;$('js').style.display='none';$('br').style.display='block'}else if(mode=='view'){mode='in';roof.visible=true;$('js').style.display='block';$('br').style.display='none'}}
+/* ---------- physics ---------- */
+const PW=new CANNON.World();PW.gravity.set(0,-9.8,0);PW.solver.iterations=5;const MM=new CANNON.Material(),BM=new CANNON.Material();
+PW.addContactMaterial(new CANNON.ContactMaterial(MM,MM,{friction:.4,restitution:.1}));PW.addContactMaterial(new CANNON.ContactMaterial(MM,BM,{friction:.3,restitution:.8}));
+const gb=new CANNON.Body({mass:0,material:MM,shape:new CANNON.Plane()});gb.quaternion.setFromEuler(-Math.PI/2,0,0);PW.addBody(gb);
+function sb(w,h,d,x,y,z){const b=new CANNON.Body({mass:0,material:MM,shape:new CANNON.Box(new CANNON.Vec3(w/2,h/2,d/2))});b.position.set(x,y,z);PW.addBody(b);return b}
+[[.5,4,60,-24,2,0],[.5,4,60,24,2,0],[60,4,.5,0,2,-20],[60,4,.5,0,2,32]].forEach(a=>sb(...a));
+const DY=[];function dyn(m,mass,sph){const g=m.geometry.parameters,b=new CANNON.Body({mass,material:sph?BM:MM,shape:sph?new CANNON.Sphere(g.radius):new CANNON.Box(new CANNON.Vec3(g.width/2,g.height/2,g.depth/2))});b.position.copy(m.position);b.linearDamping=.2;b.angularDamping=.4;PW.addBody(b);DY.push([m,b]);return m}
+/* ---------- 3D ---------- */
+const R=new THREE.WebGLRenderer({antialias:false,powerPreference:'high-performance'});R.setSize(innerWidth,innerHeight);R.setPixelRatio(Math.min(devicePixelRatio,1.25));document.body.prepend(R.domElement);
+const S=new THREE.Scene();S.background=new THREE.Color(0xbfe6ff);S.fog=new THREE.Fog(0xcfeaff,30,70);
+const C=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,.1,100),rc=new THREE.Raycaster();
+S.add(new THREE.HemisphereLight(0xffffff,0xffc9e0,.95));const dl=new THREE.DirectionalLight(0xffffff,.5);dl.position.set(6,12,9);S.add(dl);
+const lamp=new THREE.PointLight(0xffd9a0,.9,9);lamp.position.set(-6.2,1.8,4.2);S.add(lamp);
+const M=(c,o)=>new THREE.MeshLambertMaterial(Object.assign({color:c},o)),WL=[],IT=[],LB=[];
+function B(w,h,d,c,x,y,z,p,s){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),M(c));m.position.set(x,y,z);(p||S).add(m);if(s&1)sb(w,h,d,x,y,z);if(s&2)WL.push(m);return m}
+function Y(g,c,x,y,z,p,o){const m=new THREE.Mesh(g,M(c,o));m.position.set(x,y,z);(p||S).add(m);return m}
+const SP=r=>new THREE.SphereGeometry(r,14,10),CY=(a,b,h)=>new THREE.CylinderGeometry(a,b,h,14);
+function lab(t){const c=document.createElement('canvas');c.width=256;c.height=64;const x=c.getContext('2d');x.fillStyle='#fffe';x.fillRect(0,8,256,48);x.fillStyle='#7c2d6e';x.font='bold 26px sans-serif';x.textAlign='center';x.fillText(t,128,42);const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c)}));s.scale.set(1.5,.375,1);return s}
+function act(m,l,fn){m.userData.fn=fn;m.userData.l=l;IT.push(m);return m}
+/* ground + garden */
+B(90,.2,90,0x9be3a8,0,-.1,0);for(let i=0;i<9;i++)B(1.4,.04,.8,0xffd1e6,0,.02,6.5+i*1.1);
+for(let i=0;i<55;i++){const x=(Math.random()-.5)*46,z=(Math.random()-.35)*34+2;if((Math.abs(x)<10&&z>-8&&z<10)||(Math.abs(x)<2.2&&z>0)||(x>4&&x<8&&z>8&&z<11.5)||(z>14&&z<28))continue;Y(SP(.13),[0xff6eb4,0xc084fc,0xffb347,0xff3d8b][i%4],x,.65,z).scale.y=1.3}
+[[-12,-3],[13,-6],[-14,9],[12,10],[-7,-13],[9,-14],[16,3]].forEach(([x,z])=>{Y(CY(.2,.25,2),0x8d5a3b,x,1,z);Y(SP(1.4),0xffb6d5,x,2.9,z);sb(.5,2,.5,x,1,z)});
+Y(CY(1.2,1.4,.5),0xcfeeff,-6,.25,10);Y(SP(.4),0x9fd8ff,-6,.9,10);sb(2.6,.5,2.6,-6,.25,10);
+for(let i=-13;i<=13;i++)if(Math.abs(i)>1.6)B(.12,.8,.12,0xffffff,i,.4,14,0,1);B(11.5,.08,.05,0xffffff,-7.8,.5,14);B(11.5,.08,.05,0xffffff,7.8,.5,14);
+[-9,9].forEach(x=>{B(3.5,.9,1,0x5fcf86,x,.45,11.5,0,1);B(3.5,.9,1,0x5fcf86,x,.45,-8,0,1)});
+[[-3,7],[3,7],[-8,7],[8,7]].forEach(([x,z])=>{Y(CY(.05,.05,1.2),0x333344,x,.6,z);Y(SP(.17),0xffe066,x,1.3,z,0,{emissive:0xffcc33})});
+
+const gl=new THREE.Group(),gr=new THREE.Group();gl.position.set(-1.6,0,14);gr.position.set(1.6,0,14);S.add(gl,gr);B(1.6,.9,.1,0xff9ec9,.8,.5,0,gl);B(1.6,.9,.1,0xff9ec9,-.8,.5,0,gr);[-1.75,1.75].forEach(x=>{B(.3,1.4,.3,0xc084fc,x,.7,14);Y(SP(.16),0xffe066,x,1.5,14,0,{emissive:0xffcc33})});
+const gateBody=sb(3.2,2,.3,0,1,14),gateM=act(B(.4,.4,.2,0xffd700,0,.9,14.1),'🔐 Gate kholo',lock);gateM.userData.r=3.2;
+sb(12.4,2,.3,-7.8,1,14);sb(12.4,2,.3,7.8,1,14);[-14,14].forEach(x=>{sb(.3,2,28,x,1,0);B(.08,.08,28,0xffffff,x,.55,0);B(.08,.08,28,0xffffff,x,.25,0)});sb(28,2,.3,0,1,-14);B(28,.08,.08,0xffffff,0,.55,-14);B(28,.08,.08,0xffffff,0,.25,-14);
+B(70,.03,6,0x9b93ad,0,.02,22);for(let i=0;i<9;i++)B(2,.04,.25,0xffe066,-16+i*4,.04,22);
+/* bench */
+B(2,.1,.6,0xc8955a,6,.5,9.5,0,1);B(2,.6,.08,0xc8955a,6,.85,9.8,0,1);B(.1,.5,.5,0x8d5a3b,5.1,.25,9.5);B(.1,.5,.5,0x8d5a3b,6.9,.25,9.5);
+/* house shell, stylish */
+const W=0xfff5f8,DK=0x4a3b52;B(14,3,.3,W,0,1.5,-5,0,3);B(.3,3,10,W,-7,1.5,0,0,3);B(.3,3,10,W,7,1.5,0,0,3);B(6,3,.3,W,-4,1.5,5,0,3);B(6,3,.3,W,4,1.5,5,0,3);B(2,.8,.3,W,0,2.6,5,0,3);
+B(14,.04,10,0xb07a52,0,.02,0);B(.2,3,5,0xd8b4f8,0,1.5,-2.5,0,3);const RS=0xf09ab8,LV=0xb8a0e8,MT=0x86d9b8;B(6.85,3,.02,MT,-3.43,1.5,-4.84);B(6.85,3,.02,LV,3.43,1.5,-4.84);B(.02,3,4.85,MT,-6.84,1.5,-2.43);B(.02,3,4.85,RS,-6.84,1.5,2.43);B(.02,3,4.85,LV,6.84,1.5,-2.43);B(.02,3,4.85,RS,6.84,1.5,2.43);B(5.85,3,.02,RS,-3.9,1.5,4.84);B(5.85,3,.02,RS,3.9,1.5,4.84);B(6.9,.05,4.8,0x5fbfa0,-3.45,.03,-2.45);B(6.9,.05,4.8,0x9a82da,3.45,.03,-2.45);
+const roof=B(15.4,.35,11.4,0xd9b8ff,0,3.2,0,0,2);B(15.6,.2,11.6,DK,0,-.2,0,roof);B(15.6,.1,.3,0xff6eb4,0,.2,5.7,roof);B(13.7,.04,9.7,0xe6b8f0,0,-.32,0,roof);
+for(let i=0;i<11;i++)B(.2,3,.12,0xc8955a,1.6+i*.5,1.5,5.2);B(5.6,.1,.14,DK,4.1,3,5.2);
+B(2.8,1.7,.1,0xffffff,-4,1.8,5.17);B(2.5,1.4,.1,0xaee0ff,-4,1.8,5.22,0,0).material.emissive.set(0x3377aa);B(.06,1.4,.12,0xffffff,-4,1.8,5.26);
+[1,-1].forEach(s=>{B(.1,1.7,2.8,0xffffff,7.17*s,1.8,-2);B(.1,1.4,2.5,0xaee0ff,7.22*s,1.8,-2).material.emissive.set(0x3377aa)});
+B(3.6,.14,1.8,DK,0,2.9,5.9);[-1.7,1.7].forEach(x=>{B(.1,2.9,.1,DK,x,1.45,6.7);B(.9,.5,.6,0xc084fc,x*1.15,.25,5.9);Y(SP(.15),0xff6eb4,x*1.15,.7,5.9)});B(2.8,.14,1,0xeeeeee,0,.07,5.9);B(2.2,.14,.7,0xdddddd,0,.07,6.6);Y(SP(.12),0xffe066,1.5,2.5,5.3,0,{emissive:0xffcc33});
+for(let i=0;i<15;i++)Y(SP(.07),0xffe066,-7+i,2.8,6.05,0,{emissive:0xffcc33});
+const door=new THREE.Group();door.position.set(-1,0,5);S.add(door);const doorM=B(2,2.2,.12,0xff9ec9,1,1.1,0,door);Y(SP(.08),0xffd700,1.7,1.1,.1,door);
+/* seats */
+const SEAT=(m,l,p,f,out,tv)=>act(m,'🪑 '+l,()=>sitAt({p,f,out,tv}),.9);
+/* living */
+B(3.4,.02,3.2,0xffc2dc,-4.2,.05,2.5);B(1.1,.5,3,0xff9ec9,-2.6,.25,2.5,0,1);SEAT(B(.9,.15,2.8,0xffb3d6,-2.6,.58,2.5),'Baitho',[-2.6,.66,2.5],-Math.PI/2,[-1,3.4],1);B(.3,.9,3,0xff7fb7,-2.05,.75,2.5,0,1);[1.05,3.95].forEach(z=>B(1.1,.7,.3,0xff7fb7,-2.6,.45,z));
+B(.9,.4,1.4,0xc8955a,-4.7,.2,2.5,0,1);act(B(.7,.1,.5,0xff3d8b,-4.7,.45,2.5),'📖 Album dekho',()=>alb(),.4);
+B(.5,.5,2.4,0xffffff,-6.7,.25,2.5,0,1);const tv=B(.12,1.3,2.3,0x15151f,-6.8,1.55,2.5,0,1);act(tv,'📺 TV on',tvOn,1).userData.r=4.5;const sc=Y(new THREE.PlaneGeometry(2,1.1),0x222233,-6.73,1.55,2.5,0,{emissive:0x441144});sc.rotation.y=Math.PI/2;
+Y(CY(.04,.04,1.6),0x333344,-6.2,.8,4.2);act(Y(CY(.25,.35,.4),0xffe066,-6.2,1.7,4.2,0,{emissive:0xaa8800}),'💡 Light on/off',()=>{lamp.intensity=lamp.intensity>0?0:.9},.6);
+act(B(.6,.5,.4,0xc084fc,3,.25,3.6,0,1),'🎶 Song',()=>txt('🎵 Birthday Song',D.song),.6);
+act(Y(CY(.2,.15,.5),0xffffff,5.8,.25,3,0,0),'🌷 Phool',()=>txt('🌸 Phool Ki Baat',D.flower),.9);Y(SP(.22),0xff6eb4,5.8,.65,3);sb(.4,.5,.4,5.8,.25,3);
+const st=Y(new THREE.OctahedronGeometry(.3),0xffe066,0,2.5,2.5,0,{emissive:0xaa8800});act(st,'⭐ Sitara',()=>txt('⭐ Ek Sitara Tumhara',D.star),.6);
+/* kitchen */
+B(5,.9,.8,0xffffff,-4,.45,-4.4,0,1);B(5.1,.06,.9,0x666677,-4,.93,-4.4);act(B(1,2.1,.8,0xe8e8f0,-1,1.05,-4.4,0,1),'🧊 Fridge',()=>txt('🧊 Fridge','Fridge ke andar tumhare liye chocolate chhupi hai 🍫 aur ek chhota sa note: "Aaj bas khush rehna" 💛'),1.3);
+B(2,.8,1.2,0xc8955a,-3.5,.4,-1.8,0,1);const ck=Y(CY(.4,.4,.3),0xffc0dc,-3.5,.95,-1.8);act(ck,'🎂 Cake kaato',cutCake);Y(CY(.25,.25,.2),0xffffff,-3.5,1.2,-1.8);Y(SP(.07),0xff1744,-3.5,1.35,-1.8);
+SEAT(B(.5,.5,.5,0xff9ec9,-3.5,.25,-.8,0,1),'Baitho',[-3.5,.55,-.8],Math.PI,[-3.5,.2]);SEAT(B(.5,.5,.5,0xff9ec9,-3.5,.25,-2.8,0,1),'Baitho',[-3.5,.55,-2.8],0,[-3.5,-3.4]);
+act(B(1.6,1,.05,0xfff3b0,-4,2.1,-4.84),'🌟 Wishes',wi,.8);
+dyn(act(B(.6,.6,.6,0xffd700,-6,.3,-3.2),'🎁 Gift kholo',()=>txt('🎀 Virtual Gift',D.gift),.7),2);dyn(act(B(.6,.6,.6,0xff3d8b,-1.4,.3,-2.4),'💝 Dil Ki Baat',()=>txt('💝 Dil Ki Baat',D.heart),.7),2);
+/* bedroom */
+B(2.4,.5,3.2,0xffc9e0,5.2,.25,-3.2,0,1);B(2.2,.2,3,0xffffff,5.2,.6,-3.2);B(2.2,.12,1.8,0xff9ec9,5.2,.72,-2.7);B(1.8,.15,.7,0xffffff,5.2,.75,-4.3);B(2.6,1.3,.1,0xc084fc,5.2,.9,-4.85);
+act(B(1.6,.1,.5,0xffffff,5.2,.8,-1.7),'🛏️ Baitho',()=>sitAt({p:[5.2,.72,-2.2],f:-Math.PI/2,out:[3.3,-2.2]}),.5);
+B(1.6,.8,.8,0xc8955a,1.8,.4,-4.4,0,1);act(B(.5,.03,.35,0xffffff,1.8,.82,-4.4),'💌 Letter padho',()=>txt('💌 Ek Chhota Sa Paigam',D.letter),.5);act(B(.25,.3,.12,0x444455,2.5,.95,-4.4),'🎙️ Voice suno',vn,.5);
+SEAT(B(.5,.5,.5,0xff9ec9,1.8,.25,-3.5,0,1),'Baitho',[1.8,.55,-3.5],Math.PI,[1.8,-2.6]);B(1.4,2.4,.7,0xffffff,6.2,1.2,-.8,0,1);B(.6,.6,.6,0xc8955a,3.4,.3,-4.5,0,1);
+/* bench seat */
+SEAT(B(2,.12,.7,0xc8955a,6,.52,9.5),'Baitho',[6,.58,9.5],Math.PI,[6,8.3]);
+/* photos on walls */
+function fr(i,x,y,z,ry){const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=ry;B(1.1,1.4,.06,0xc8955a,0,0,0,g);const m=new THREE.Mesh(new THREE.PlaneGeometry(.9,1.2),M(0xffd1e6));m.position.z=.04;g.add(m);new THREE.TextureLoader().load(PH[i],t=>{m.material=new THREE.MeshBasicMaterial({map:t})});act(m,'🖼️ Photo dekho',()=>alb(i),.8);S.add(g)}
+fr(0,2.6,1.9,-4.82,0);fr(1,3.9,1.9,-4.82,0);fr(2,.12,1.8,-3.7,Math.PI/2);fr(3,.12,1.8,-1.4,Math.PI/2);fr(4,2.5,1.8,4.82,Math.PI);fr(5,4,1.8,4.82,Math.PI);fr(6,5.5,1.8,4.82,Math.PI);
+/* fun physics objects */
+[[1,1,3.8],[7,1,8]].forEach(([x,y,z],i)=>{dyn(Y(SP(.3),i?0xffb347:0xff6eb4,x,y,z),.8,1)});
+[[-.55,.25],[0,.25],[.55,.25],[-.28,.75],[.28,.75],[0,1.25]].forEach(([x,y],i)=>dyn(B(.5,.5,.5,[0xff9ec9,0xc084fc,0xffe066,0x9fd8ff,0x6ee7b7,0xffb347][i],-8+x,y,8.5),.4));
+/* characters */
+const SPOT=[[-1,3.6],[3,2.2],[5.5,3.8],[-4.8,4.2],[-2,-3.2],[-5.5,-2.8],[2.5,-2],[3,-.8],[0,7.5],[3,9],[-5,6.5]];
+function mkChar(c,hr,name,gf,x,z){const g=new THREE.Group(),b=new THREE.Group(),k=0xffe0c8;g.add(b);Y(CY(.2,.28,.6),c,0,.75,0,b);Y(SP(.3),k,0,1.3,0,b);Y(new THREE.SphereGeometry(.33,14,8,0,6.3,0,1.8),hr,0,1.34,-.03,b);
+[-.11,.11].forEach(e=>{Y(SP(.04),0x222222,e,1.3,.27,b);Y(SP(.05),0xff9ec9,e*2.2,1.2,.25,b)});if(gf)[-.3,.3].forEach(e=>Y(SP(.12),0xff3d8b,e,1.6,0,b));
+const lg=(px,py,r,h,col)=>{const q=new THREE.Group();q.position.set(px,py,0);Y(CY(r,r,h),col,0,-h/2,0,q);b.add(q);return q};
+const o={g,b,lL:lg(-.12,.45,.07,.45,0xffffff),lR:lg(.12,.45,.07,.45,0xffffff),aL:lg(-.3,1.0,.05,.5,k),aR:lg(.3,1.0,.05,.5,k),t:0,sp:0,sit:null,path:[],wt:1,to:0,body:new CANNON.Body({mass:60,material:MM,shape:new CANNON.Sphere(.38),fixedRotation:true,linearDamping:.2})};
+o.body.position.set(x,.4,z);PW.addBody(o.body);const l=lab(name);l.position.y=2.1;g.add(l);S.add(g);return o}
+const ang=(a,b,k)=>a+((((b-a+Math.PI)%(2*Math.PI))+2*Math.PI)%(2*Math.PI)-Math.PI)*k;
+function sitAt(s){if(mode!='in'||!PL||PL.sit)return;PL.sit=s;$('bs').style.display='block';if(s.tv)setTimeout(()=>PL.sit&&mode=='in'&&tvOn(),600)}
+function stand(){const s=PL.sit;if(!s)return;PL.sit=null;PL.body.collisionResponse=true;PL.body.position.set(s.out[0],.4,s.out[1]);PL.b.position.y=0;$('bs').style.display='none'}
+function drive(o,dt){const p=o.body.position;if(o.sit){const s=o.sit;o.body.collisionResponse=false;p.set(s.p[0],.4,s.p[1]+0*0+s.p[2]-s.p[1]-0);o.body.velocity.set(0,0,0);p.set(s.p[0],.4,s.p[2]);o.g.position.set(s.p[0],s.p[1]-.2,s.p[2]);o.g.rotation.y=ang(o.g.rotation.y,s.f,.3);o.lL.rotation.x=o.lR.rotation.x=-1.4;o.aL.rotation.x=o.aR.rotation.x=-.5;return}
+o.g.position.set(p.x,p.y-.38,p.z);o.t+=dt*10;const a=Math.sin(o.t)*.7*o.sp;o.lL.rotation.x=a;o.lR.rotation.x=-a;o.aL.rotation.x=-a;o.aR.rotation.x=a}
+function ctrlP(){if(PL.auto){const p=PL.body.position;if(p.z<3.8)PL.auto=0;else{const dx=-p.x,dz=3.4-p.z,d=Math.hypot(dx,dz);PL.body.velocity.x=dx/d*3.5;PL.body.velocity.z=dz/d*3.5;PL.sp=.7;PL.g.rotation.y=Math.PI;return}}const f=-mv.y+(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0),r=mv.x+(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),vx=-Math.sin(yaw)*f+Math.cos(yaw)*r,vz=-Math.cos(yaw)*f-Math.sin(yaw)*r,m=Math.hypot(vx,vz),k=m>1?1/m:1;PL.body.velocity.x=vx*k*(RUN||keys.shift?8.5:5);PL.body.velocity.z=vz*k*(RUN||keys.shift?8.5:5);PL.sp=Math.min(m,1);if(m>.1)PL.g.rotation.y=ang(PL.g.rotation.y,Math.atan2(vx,vz),.2)}
+function ai(o,dt){const p=o.body.position;o.sp=0;if(!o.path.length){o.body.velocity.x*=.7;o.body.velocity.z*=.7;if((o.wt-=dt)<=0){o.path=[[0,2.4],SPOT[Math.random()*SPOT.length|0]];o.to=0}return}
+o.to+=dt;const[tx,tz]=o.path[0],dx=tx-p.x,dz=tz-p.z,d=Math.hypot(dx,dz);if(d<.5||o.to>8){o.path.shift();o.to=0;o.wt=2+Math.random()*4;return}o.body.velocity.x=dx/d*2.6;o.body.velocity.z=dz/d*2.6;o.sp=.7;o.g.rotation.y=ang(o.g.rotation.y,Math.atan2(dx,dz),.15)}
+function goal(p,q){const ip=Math.abs(p.x)<6.8&&Math.abs(p.z)<4.8,iq=Math.abs(q.x)<6.8&&Math.abs(q.z)<4.8,al=Math.abs(p.x)<.9;if(ip!=iq)return ip?(al?[0,6.8]:[0,3.8]):(al?[0,3.6]:[0,6.6]);if(ip&&p.x*q.x<0&&(p.z<.8||q.z<.8))return[0,2.4];return[q.x,q.z]}
+function follow(o,t,dt,st){const p=o.body.position,q=t.body.position,g=goal(p,q),dx=g[0]-p.x,dz=g[1]-p.z,d=Math.hypot(dx,dz),far=(g[0]==q.x&&g[1]==q.z)?(st||1.6):.4;o.sp=0;if(d>far){const v=Math.min(8.5,1.5+d*1.5);o.body.velocity.x=dx/d*v;o.body.velocity.z=dz/d*v;o.sp=Math.min(v/4,1);o.g.rotation.y=ang(o.g.rotation.y,Math.atan2(dx,dz),.2)}else{o.body.velocity.x*=.6;o.body.velocity.z*=.6;o.g.rotation.y=ang(o.g.rotation.y,Math.atan2(q.x-p.x,q.z-p.z),.1)}}
+function swap(){if(mode!='in'||PL.auto)return;if(PL.sit)stand();[PL,BY]=[BY,PL];BY.body.collisionResponse=true}
+
+const wait=ms=>new Promise(r=>setTimeout(r,ms)),till=f=>new Promise(r=>{const i=setInterval(()=>{if(f()){clearInterval(i);r()}},200)}),dd=(a,b)=>Math.hypot(a.body.position.x-b.body.position.x,a.body.position.z-b.body.position.z),ins=o=>Math.abs(o.body.position.x)<6.8&&Math.abs(o.body.position.z)<4.8;
+async function say(t,keep){await till(()=>mode=='in'&&!$('m').classList.contains('on'));bv=1;let x='';for(const c of [...t]){x+=c;$('bub').textContent=x;await wait(26)}if(!keep){await wait(1000+t.length*24);bv=0}}
+function ask(t,o){return new Promise(async res=>{await say(t,1);$('cho').innerHTML=o.map((x,i)=>`<button onclick="pk(${i})">${x}</button>`).join('');$('cho').style.display='flex';window.pk=i=>{$('cho').style.display='none';bv=0;res(i)}})}
+const walk=(x,z)=>new Promise(r=>{BY.dest=[x,z];BY.arr=r});
+async function come(t){await say(t);let k=0;while(dd(PL,BY)>3.2){await wait(1500);if(++k%7==0)await say('Aao na yahan… 😊')}}
+function clap(ms){BY.clap=1;return wait(ms).then(()=>{BY.clap=0;BY.aL.rotation.z=BY.aR.rotation.z=0})}
+function conf(){for(let i=0;i<40;i++){const e=document.createElement('div');e.textContent=['🎉','🎊','✨','💖','🌷'][i%5];e.style.cssText=`position:fixed;top:-30px;left:${Math.random()*100}%;font-size:${18+Math.random()*18}px;z-index:44;pointer-events:none;transition:transform ${3+Math.random()*3}s linear`;document.body.appendChild(e);setTimeout(()=>e.style.transform=`translateY(110vh) rotate(${Math.random()*700}deg)`,30);setTimeout(()=>e.remove(),7000)}}
+let cutD=0;function cutCake(){if(!cutD){cutD=1;ck.userData.l='🎂 Wish padho';ck.material.color.set(0xff9ab8);conf();cutR&&cutR()}else txt('🎂 Birthday Wish',D.wish)}
+const TG={body:{position:{x:0,z:0}}};
+function npc(dt){const o=BY,p=o.body.position;if(o.dest){TG.body.position.x=o.dest[0];TG.body.position.z=o.dest[1];o.dt=(o.dt||0)+dt;follow(o,TG,dt,.45);if(Math.hypot(o.dest[0]-p.x,o.dest[1]-p.z)<.7||o.dt>14){o.dest=null;o.dt=0;o.arr&&o.arr()}return}
+if(o.mode=='follow'){follow(o,PL,dt);return}o.sp=0;o.body.velocity.x*=.5;o.body.velocity.z*=.5;o.g.rotation.y=ang(o.g.rotation.y,Math.atan2(PL.body.position.x-p.x,PL.body.position.z-p.z),.08)}
+async function story(){
+ await till(()=>ins(PL));
+ birthday.stage='welcome';
+ await say(`Tulip! 🌷 Welcome… main Sezzu Billa. Aaj ka din aapka hai. Happy Birthday! ❤️`);
+ await say('Lekin abhi andar aate hi surprise khatam nahi hua… mere saath aaiye, pehle ek chhoti si jhalak dikhata hoon.');
+ await walk(-1.5,8.5); await come('Yahan dekhiye! ✨ Aapke liye poora garden sajaya hai.'); conf(); birthday.stage='first_surprise';
+ const first=await ask('Surprise kaisa laga? 🥰',['Bahut pyara! 😍','Aur surprise chahiye 🤭','Thoda aur explore karein']);
+ await say(first===0?'Aapki smile dekhkar meri mehnat safal ho gayi! 💖':first===1?'Haha, abhi toh trailer tha. Picture abhi baaki hai! 🎁':'Bilkul! Aaj aap jahan chahein, hum explore karenge.');
+ birthday.stage='gift'; await walk(-5.8,-2.9); await come('Ab idhar aaiye… aapke liye ek gift chhupaya hai. 🎁');
+ const gift=await ask('Gift kholna chaahengi?',['Haan, jaldi! 🎁','Pehle guess karungi 😏']);
+ if(gift===1) await say('Achha ji, ek guess allowed hai! 😄');
+ await say('Is gift mein koi mehngi cheez nahi… meri taraf se dher saari khushiyan aur ek dil se likha paigaam hai. 💝'); txt('🎁 Aapka Birthday Gift',D.gift); await wait(900); cl();
+ birthday.stage='cake'; await walk(-3.5,-1.1); await come('Ab birthday ka sabse important moment… cake aapka intezaar kar raha hai! 🎂');
+ await say('Pehle aankhein band karke ek wish maangiye. Jab ready hon, cake ke paas 🎂 Cake kaato button dabaiye.');
+ await new Promise(r=>cutR=r); cutR=null; await clap(2200); birthday.cakeDone=true; birthday.stage='cake_done';
+ await say('Yayyyy! 🎉 Happy Birthday, Tulip! Aapki har wish poori ho. 👏❤️'); conf();
+ birthday.stage='memories'; await walk(-4.5,2.3); await come('Cake ke baad ab aapko memory gallery dikhani hai. Chaliye, photos dekhte hain. 📸');
+ alb(); await wait(1200); cl(); await say('Yahan game mein jo photos di gayi hain wahi rakhi hain. Kisi photo ki kahani aap batayengi toh main us par baat karunga. 💗');
+ birthday.stage='photo_session'; await walk(3.5,3.5); await come('Ab ek cute birthday photo session ho jaaye? Aap pose choose kijiye! 📷');
+ const pose=await ask('Kaunsa pose karein?',['Cute wave 👋','Heart pose 💗','Funny pose 😹']);
+ await say(['Aapki taraf se ek pyaari si wave! 👋','Dil se dil tak… heart pose! 💗','Haha! Ye photo toh yaadgaar hogi! 😹'][pose]); await clap(900); conf();
+ birthday.stage='garden'; await walk(6,8.5); await come('Ab thodi der garden mein sukoon se baithte hain. Aaj ka din aaram se enjoy kijiye. 🌙');
+ await say('Aaj ki sabse achhi baat ye hai ki aapne apna waqt yahan bitaya. Aap khush hain na?');
+ birthday.stage='final'; await say('Ek aakhri surprise… ✨ Happy Birthday, Tulip! Hamesha khush rahiye, haste rahiye. Aapki har nayi yaad khoobsurat ho. ❤️'); conf();
+ birthday.stage='complete'; BY.mode='follow'; await say('Ab koi fixed programme nahi! Aap jahan explore karna chahein, main saath chalunga. Mujhse chat bhi kar sakti hain. 💙');
+}
+
+/* SEZZU BILLA — MANUAL RULE-BASED COMPANION (NO GEMINI / NO NETWORK AI) */
+const birthday={stage:'not_started',cakeDone:false,paused:false,history:[],declined:[],lastLine:'',lastAuto:0,photosSeen:[]};
+function toggleChat(){const p=$('chatPanel');p.style.display=p.style.display==='flex'?'none':'flex';if(p.style.display==='flex')$('chatInput').focus()}
+function chatLog(who,msg){const el=$('chatLog'),d=document.createElement('div');d.style.margin='5px 0';d.innerHTML='<b>'+who+':</b> '+String(msg).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));el.appendChild(d);el.scrollTop=el.scrollHeight;birthday.history.push({who,msg,stage:birthday.stage});if(birthday.history.length>24)birthday.history.shift()}
+function emotionOf(t){if(/khush|happy|wow|achha|mast|😍|❤️|love|pasand/i.test(t))return'happy';if(/dukh|sad|rona|bura|udaas|🥺/i.test(t))return'sad';if(/gussa|naraz|angry|bakwas/i.test(t))return'angry';if(/sharm|shy|🤭/i.test(t))return'shy';if(/nahi|mat karo|ruk|stop|akela|leave/i.test(t))return'uninterested';if(/kya|kaise|kyun|where|what|kaun/i.test(t))return'curious';if(/haha|funny|😂|😹/i.test(t))return'playful';return'neutral'}
+function manualBrain(raw){const t=raw.toLowerCase(),e=emotionOf(raw);let reply='Achha, main aapki baat samajhne ki koshish kar raha hoon. Thoda aur bataiye? 😊';
+ if(!BY){return {dialogue:'Pehle game mein enter kijiye, phir hum baat karenge. 🌷',emotion:'neutral',animation:'idle',action:'none',destination:null,next_stage:birthday.stage};}
+ if(/akela|alone|baat mat|chup|stop talking|mujhe space|pareshan mat/i.test(t)){birthday.paused=true;BY.mode='wait';reply='Bilkul, main aapko space deta hoon. Jab aap bulayengi, main yahin milunga. 💙';}
+ else if(/baat karo|suno|yahan aao|come here|paas aao|idhar aao/i.test(t)){birthday.paused=false;BY.mode='follow';reply='Ji, aa raha hoon! Bataiye, kya baat hai? 😊';}
+ else if(/follow|peeche aao|mere saath/i.test(t)){BY.mode='follow';reply='Zaroor, main aapke saath chal raha hoon. Aap raasta dikhaiye!';}
+ else if(/wait|ruko|yahin raho/i.test(t)){BY.mode='wait';reply='Theek hai, main yahin rukta hoon. Aap aaram se.';}
+ else if(/cake|kaat|cutting/i.test(t)){reply=birthday.cakeDone?'Cake cutting toh ho gayi! Ek aur virtual slice? 🎂':'Cake kitchen mein hai. Paas jaakar 🎂 Cake kaato button dabaiye.';}
+ else if(/photo|tasveer|memory|yaad|album/i.test(t)){reply='Chaliye memory album kholte hain. Main sirf uploaded photos ke baare mein baat karunga; unki kahani aap bata sakti hain. 📸';setTimeout(()=>alb(),350);}
+ else if(/gift|tohfa|present/i.test(t)){reply='Aapka gift ready hai! 🎁 Gift kholo button ke paas chaliye.';}
+ else if(/garden|bahar|phool/i.test(t)){reply='Garden mein chalna hai? Wahan phool aur shaanti dono hain. 🌷';}
+ else if(/explore|ghoom|ghar dikhao|room/i.test(t)){reply='Chaliye, aap jis room mein jaana chahein us taraf chalte hain. Living room, kitchen ya bedroom?';}
+ else if(/repeat|dobara|phir se/i.test(t)){reply=birthday.lastLine||'Main phir se keh deta hoon—Happy Birthday! ❤️';}
+ else if(e==='happy'||e==='playful'){reply=e==='happy'?'Aap khush hain toh mera din ban gaya! 😍':'Haha, aap bhi na! Aapki masti achhi lagti hai. 😄';BY.clap=1;setTimeout(()=>BY.clap=0,1000);}
+ else if(e==='sad'){reply='Oh… agar kuch bura laga ho toh bataiye. Main sun raha hoon, jaldi karne ki koi zaroorat nahi. 💙';}
+ else if(e==='angry'){reply='Sorry, mera irada aapko bura feel karane ka nahi tha. Main abhi rukta hoon. Aap batana chahein toh sununga.';BY.mode='wait';}
+ else if(e==='shy'){reply='Hehe, blush kar rahi hain kya? 😄 Koi pressure nahi, aaram se.';}
+ else if(/haan|yes|okay|ok|chalo|theek hai/i.test(t)){reply='Yay! Chaliye, aapki marzi ke hisaab se aage badhte hain. 💖';}
+ else if(/nahi|no|not interested/i.test(t)){birthday.declined.push(birthday.stage);reply='Koi baat nahi. Hum ye activity skip kar sakte hain. Aap kya karna pasand karengi?';}
+ else if(/thank|shukriya|thanks/i.test(t)){reply='Aapka welcome! Aaj aapko special feel karana mera mission hai. 🌷';}
+ if(!birthday.paused && /aao|chalo|follow|saath/i.test(t))BY.mode='follow';
+ birthday.lastLine=reply;return {dialogue:reply,emotion:e,animation:e==='happy'?'clap':e==='sad'?'listen':'idle',action:'none',destination:null,next_stage:birthday.stage};
+}
+function sendChat(){const input=$('chatInput'),raw=input.value.trim();if(!raw)return;input.value='';chatLog('Tulip',raw);const result=manualBrain(raw);setTimeout(()=>{chatLog('Sezzu',result.dialogue);say(result.dialogue);},120);}
+function autonomousNudge(){if(!PL||!BY||mode!=='in'||birthday.paused||$('chatPanel').style.display==='flex'||bv||Date.now()-birthday.lastAuto<28000)return;const lines=['Tulip, aapko yahan ka garden dikhaya? 🌷','Aap chahein toh mujhse kuch bhi pooch sakti hain. 💙','Aapki favourite memory kaunsi hai? Main sunna chahta hoon. 📸'];const line=lines[Math.floor(Math.random()*lines.length)];birthday.lastAuto=Date.now();birthday.lastLine=line;say(line);}
+setInterval(autonomousNudge,12000);
+
+
+/* controls */
+let dn=null;const cv=R.domElement;
+cv.addEventListener('pointerdown',e=>dn={x:e.clientX,y:e.clientY,lx:e.clientX,ly:e.clientY});
+cv.addEventListener('pointermove',e=>{if(!dn||mode=='out'||mode=='tv')return;yaw-=(e.clientX-dn.lx)*.006;pit=Math.max(.05,Math.min(1.2,pit+(e.clientY-dn.ly)*.004));dn.lx=e.clientX;dn.ly=e.clientY});
+cv.addEventListener('pointerup',e=>{if(dn&&Math.hypot(e.clientX-dn.x,e.clientY-dn.y)<8)pick(e.clientX,e.clientY);dn=null});
+function pick(x,y){rc.setFromCamera({x:x/innerWidth*2-1,y:-(y/innerHeight)*2+1},C);rc.far=100;if(mode=='out')return;}
+addEventListener('keydown',e=>keys[e.key.toLowerCase()]=1);addEventListener('keyup',e=>keys[e.key.toLowerCase()]=0);
+const js=$('js'),kn=$('kn');function jm(e){const t=e.touches[0],r=js.getBoundingClientRect();let dx=t.clientX-r.left-70,dy=t.clientY-r.top-70;const d=Math.hypot(dx,dy),m=Math.min(d,55);if(d){dx=dx/d*m;dy=dy/d*m}kn.style.transform=`translate(${dx}px,${dy}px)`;mv.x=dx/55;mv.y=dy/55;e.preventDefault()}
+js.addEventListener('touchstart',jm,{passive:false});js.addEventListener('touchmove',jm,{passive:false});js.addEventListener('touchend',()=>{mv={x:0,y:0};kn.style.transform=''});
+addEventListener('resize',()=>{R.setSize(innerWidth,innerHeight);C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix()});
+function near(){const vis=mode=='in'&&PL&&!PL.auto;$('rn').style.display=vis?'block':'none';let L=[];if(vis){if(PL.sit){L=[['🧍 Uth jao','stand()']];if(PL.sit.tv)L.push(['📺 TV on','tvOn()'])}else{const p=PL.body.position,v=new V3();IT.forEach((m,i)=>{m.getWorldPosition(v);const d=Math.hypot(v.x-p.x,v.z-p.z);if(d<(m.userData.r||2.2))L.push([m.userData.l,`IT[${i}].userData.fn()`,d])});L.sort((a,b)=>a[2]-b[2]);L=L.slice(0,3)}}const k=L.map(a=>a[1]).join();if(k!=lk){lk=k;$('ab').innerHTML=L.map(a=>`<button onclick="${a[1]}">${a[0]}</button>`).join('')}}
+const rn=$('rn');['pointerdown','touchstart'].forEach(e=>rn.addEventListener(e,ev=>{RUN=1;ev.preventDefault()},{passive:false}));['pointerup','pointerleave','pointercancel','touchend','touchcancel'].forEach(e=>rn.addEventListener(e,()=>RUN=0));
+/* loop */
+const clk=new THREE.Clock();let T=0;const V3=THREE.Vector3;
+(function loop(){requestAnimationFrame(loop);const dt=Math.min(clk.getDelta(),.1);T+=dt;if(++fc%5==0)near();door.rotation.y+=(doorT-door.rotation.y)*.08;gl.rotation.y+=((gateO?-1.6:0)-gl.rotation.y)*.08;gr.rotation.y+=((gateO?1.6:0)-gr.rotation.y)*.08;st.rotation.y+=dt;
+if(PL){if(!PL.sit&&mode=='in')ctrlP();else if(mode!='in'&&!PL.sit){PL.body.velocity.x=PL.body.velocity.z=0;PL.sp=0}npc(dt)}
+PW.step(1/60,dt,6);DY.forEach(([m,b])=>{m.position.copy(b.position);m.quaternion.copy(b.quaternion)});if(PL){drive(PL,dt);drive(BY,dt);if(BY.clap){BY.aL.rotation.x=BY.aR.rotation.x=-1.2;BY.aL.rotation.z=.4+Math.sin(T*22)*.4;BY.aR.rotation.z=-BY.aL.rotation.z}}
+if(mode=='out'){const a=Math.sin(T*.25)*.6;C.position.set(Math.sin(a)*17,4.5,Math.cos(a)*17+4);C.lookAt(0,1.8,5)}
+else if(mode=='view'){if(!dn)yaw+=dt*.12;const r=26;C.position.set(Math.sin(yaw)*Math.cos(pit)*r,Math.sin(pit)*r+1,Math.cos(yaw)*Math.cos(pit)*r);C.lookAt(0,1.5,2)}
+else if(mode=='tv'){C.position.set(-3.3,1.55,2.5);C.lookAt(-7,1.55,2.5);C.updateMatrixWorld();const a=new V3(-6.73,2.1,3.5).project(C),b=new V3(-6.73,1,1.5).project(C),X=v=>(v+1)/2*innerWidth,Z=v=>(1-v)/2*innerHeight,t=$('tv').style;t.display='block';t.left=Math.min(X(a.x),X(b.x))+'px';t.top=Math.min(Z(a.y),Z(b.y))+'px';t.width=Math.abs(X(a.x)-X(b.x))+'px';t.height=Math.abs(Z(a.y)-Z(b.y))+'px'}
+else if(PL){const g=PL.g.position,ins=Math.abs(g.x)<7&&Math.abs(g.z)<5,d=ins?3.8:6,from=new V3(g.x,g.y+1.3,g.z),dir=new V3(Math.sin(yaw)*Math.cos(pit),Math.sin(pit)+.15,Math.cos(yaw)*Math.cos(pit)).multiplyScalar(d),L=dir.length();dir.normalize();rc.set(from,dir);rc.far=L;const h=rc.intersectObjects(WL.filter(w=>w.visible))[0];C.position.copy(from).addScaledVector(dir,h?Math.max(.7,h.distance-.3):L);C.lookAt(from.x,from.y,from.z)}
+const bb=$('bub');if(bv&&BY&&mode!='tv'){const v=new V3(BY.g.position.x,BY.g.position.y+2.5,BY.g.position.z).project(C);bb.style.display='block';bb.style.left=Math.max(100,Math.min(innerWidth-100,(v.x+1)/2*innerWidth))+'px';bb.style.top=(v.z>1?90:Math.max(90,Math.min(innerHeight-190,(1-v.y)/2*innerHeight)))+'px'}else bb.style.display='none';
+R.render(S,C)})();
+</script></body></html>
